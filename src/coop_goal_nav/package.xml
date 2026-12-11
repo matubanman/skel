@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>coop_goal_nav</name>
+  <version>0.1.0</version>
+  <description>
+    Cooperative goal-driven navigation for a robot swarm in unknown
+    environments. Four distributed robots each hold a private local map and
+    exchange ONLY medial-axis skeletons (never occupancy maps). A boundary-first
+    strategy plus clearance-based goal recognition lets each robot reach its own
+    target by cooperatively making it reachable, without global map fusion.
+  </description>
+
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- Message types used by the Python nodes -->
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <exec_depend>coop_goal_nav_v2</exec_depend>
+  <depend>tf</depend>
+  <depend>tf2_ros</depend>
+  <depend>actionlib</depend>
+  <depend>actionlib_msgs</depend>
+  <depend>move_base_msgs</depend>
+
+  <!-- Python runtime libraries -->
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <!-- Simulation / SLAM / navigation stack pulled in by the launch files -->
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>gmapping</exec_depend>
+  <exec_depend>move_base</exec_depend>
+  <exec_depend>navfn</exec_depend>
+  <exec_depend>explore_lite</exec_depend>
+  <exec_depend>multirobot_map_merge</exec_depend>
+  <exec_depend>teb_local_planner</exec_depend>
+  <exec_depend>rviz</exec_depend>
+
+  <export>
+    <gazebo_ros gazebo_media_path="${prefix}" />
+  </export>
+</package>

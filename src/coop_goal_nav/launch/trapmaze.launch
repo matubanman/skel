@@ -1,0 +1,255 @@
+<launch>
+  <!-- Shared four-robot Gazebo platform. The default world is TrapMaze.
+       experiments/run_simulation.py sets the world, mission and launch profile. -->
+  <arg name="use_sim_time" default="true" />
+  <arg name="gui" default="true" />
+  <arg name="paused" default="false" />
+  <arg name="open_rviz" default="true" />
+  <arg name="show_reference_map" default="true" />
+  <arg name="ideal_grid_profile" default="false" />
+  <arg name="lidar_noise_stddev" default="0.01" />
+  <arg name="ideal_grid_resolution" default="0.05" />
+  <arg name="ideal_grid_map_rate" default="2.0" />
+  <arg name="ideal_grid_min_x" default="-15.0" />
+  <arg name="ideal_grid_max_x" default="15.0" />
+  <arg name="ideal_grid_min_y" default="-15.0" />
+  <arg name="ideal_grid_max_y" default="15.0" />
+  <!-- Backward-compatible scene hooks.  Defaults preserve the original
+       TrapMaze; compact physical-replica wrappers may override them without
+       duplicating the complete four-robot navigation launch. -->
+  <arg name="world_file" default="$(find coop_goal_nav)/worlds/trapmaze.world" />
+  <arg name="reference_map_min_x" default="-13.5" />
+  <arg name="reference_map_max_x" default="12.5" />
+  <arg name="reference_map_min_y" default="-13.0" />
+  <arg name="reference_map_max_y" default="13.2" />
+  <!-- Normal algorithms keep the relative per-robot "map".  Only the official
+       shared-map baseline overrides this with the absolute /merged_map topic. -->
+  <arg name="nav_map_topic" default="map" />
+
+  <!-- Optional execution-only test overrides.  Defaults are the original
+       trapmaze settings; normal algorithm launches are unaffected. -->
+  <arg name="gmapping_xmin" default="-1.0" />
+  <arg name="gmapping_ymin" default="-1.0" />
+  <arg name="gmapping_xmax" default="1.0" />
+  <arg name="gmapping_ymax" default="1.0" />
+  <arg name="configure_navfn_allow_unknown" default="false" />
+  <arg name="navfn_allow_unknown" default="false" />
+  <arg name="move_base_planner_frequency" default="0.0" />
+  <!-- Compatibility switch retained for existing experiment commands; its
+       local-costmap and TEB files now contain the restored original values. -->
+  <arg name="stable_execution_profile" default="false" />
+
+  <!-- spawn at the four maze corner cells (centre +-11.08), facing inward -->
+  <arg name="tb06_x" default="-11.08" />
+  <arg name="tb06_y" default="-11.08" />
+  <arg name="tb06_yaw" default="0.0" />
+  <arg name="tb08_x" default="11.08" />
+  <arg name="tb08_y" default="-11.08" />
+  <arg name="tb08_yaw" default="1.5708" />
+  <arg name="tb10_x" default="11.08" />
+  <arg name="tb10_y" default="11.08" />
+  <arg name="tb10_yaw" default="3.14159" />
+  <arg name="tb12_x" default="-11.08" />
+  <arg name="tb12_y" default="11.08" />
+  <arg name="tb12_yaw" default="-1.5708" />
+
+  <param name="/use_sim_time" value="$(arg use_sim_time)" />
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_file)" />
+    <arg name="use_sim_time" value="$(arg use_sim_time)" />
+    <arg name="gui" value="$(arg gui)" />
+    <arg name="paused" value="$(arg paused)" />
+  </include>
+
+  <!-- Display-only ground-truth map for RViz. Decision and navigation nodes do
+       not subscribe to /reference_map, so this does not reveal the maze to them. -->
+  <node if="$(arg show_reference_map)" pkg="coop_goal_nav"
+        type="reference_map_publisher.py" name="reference_map_publisher"
+        output="screen">
+    <param name="world_file" value="$(arg world_file)" />
+    <param name="topic" value="/reference_map" />
+    <param name="frame_id" value="world" />
+    <param name="resolution" value="0.05" />
+    <param name="min_x" value="$(arg reference_map_min_x)" />
+    <param name="max_x" value="$(arg reference_map_max_x)" />
+    <param name="min_y" value="$(arg reference_map_min_y)" />
+    <param name="max_y" value="$(arg reference_map_max_y)" />
+    <param name="wall_inflate" value="0.05" />
+    <param name="robot_radius" value="0.05" />
+  </node>
+
+  <!-- Gazebo-only dynamic common-frame alignment.
+       IMPORTANT: tianbot_mini_run.urdf.xacro currently uses
+         <odometrySource>world</odometrySource>
+       so each GMapping map is dynamically placed in Gazebo world by
+         T_world_map_i = inverse(T_map_i_odom_i).
+       Do NOT replace this with four identity static transforms. -->
+  <node unless="$(arg ideal_grid_profile)" pkg="coop_goal_nav" type="dynamic_world_map_tf.py"
+        name="dynamic_world_map_tf" output="screen">
+    <param name="world_frame" value="world" />
+    <param name="rate" value="20.0" />
+    <param name="lookup_timeout" value="0.05" />
+    <rosparam param="robots">[tb06, tb08, tb10, tb12]</rosparam>
+  </node>
+
+  <!-- Ideal-grid mode keeps the complete geometry inside this process.  Each
+       robot receives only its own ray-observed cells.  Gazebo world odometry
+       and identity frames remove SLAM/registration drift without revealing
+       unseen cells to decision or navigation nodes. -->
+  <node if="$(arg ideal_grid_profile)" pkg="coop_goal_nav"
+        type="ideal_partial_map_publisher.py" name="ideal_partial_map_publisher"
+        output="screen" required="true">
+    <param name="world_file" value="$(arg world_file)" />
+    <param name="publish_map" value="false" />
+    <param name="resolution" value="$(arg ideal_grid_resolution)" />
+    <param name="map_rate" value="$(arg ideal_grid_map_rate)" />
+    <param name="min_x" value="$(arg ideal_grid_min_x)" />
+    <param name="max_x" value="$(arg ideal_grid_max_x)" />
+    <param name="min_y" value="$(arg ideal_grid_min_y)" />
+    <param name="max_y" value="$(arg ideal_grid_max_y)" />
+    <param name="wall_inflate" value="0.0" />
+    <param name="robot_radius" value="0.0" />
+    <param name="lidar_range" value="6.0" />
+    <param name="lidar_samples" value="360" />
+    <rosparam param="robots">[tb06, tb08, tb10, tb12]</rosparam>
+  </node>
+  <group if="$(arg ideal_grid_profile)">
+    <node pkg="tf" type="static_transform_publisher" name="world_to_tb06_map_ideal"
+          args="0 0 0 0 0 0 world tb06/map 100" />
+    <node pkg="tf" type="static_transform_publisher" name="tb06_map_to_odom_ideal"
+          args="0 0 0 0 0 0 tb06/map tb06/odom 100" />
+    <node pkg="tf" type="static_transform_publisher" name="world_to_tb08_map_ideal"
+          args="0 0 0 0 0 0 world tb08/map 100" />
+    <node pkg="tf" type="static_transform_publisher" name="tb08_map_to_odom_ideal"
+          args="0 0 0 0 0 0 tb08/map tb08/odom 100" />
+    <node pkg="tf" type="static_transform_publisher" name="world_to_tb10_map_ideal"
+          args="0 0 0 0 0 0 world tb10/map 100" />
+    <node pkg="tf" type="static_transform_publisher" name="tb10_map_to_odom_ideal"
+          args="0 0 0 0 0 0 tb10/map tb10/odom 100" />
+    <node pkg="tf" type="static_transform_publisher" name="world_to_tb12_map_ideal"
+          args="0 0 0 0 0 0 world tb12/map 100" />
+    <node pkg="tf" type="static_transform_publisher" name="tb12_map_to_odom_ideal"
+          args="0 0 0 0 0 0 tb12/map tb12/odom 100" />
+  </group>
+
+  <group ns="tb06">
+    <param name="robot_description"
+           command="$(find xacro)/xacro --inorder '$(find coop_goal_nav)/urdf/tianbot_mini_run.urdf.xacro' prefix:=tb06 lidar_noise_stddev:=$(arg lidar_noise_stddev)" />
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+      <param name="rate" value="50" />
+    </node>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+      <param name="publish_frequency" type="double" value="50.0" />
+    </node>
+    <node name="spawn_tb06" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -model tb06 -param robot_description
+                -x $(arg tb06_x) -y $(arg tb06_y) -z 0 -Y $(arg tb06_yaw)" />
+    <node name="scan_inf_to_max" pkg="coop_goal_nav" type="scan_inf_to_max.py" output="screen">
+      <param name="input_topic" value="scan_raw" />
+      <param name="output_topic" value="scan" />
+    </node>
+  </group>
+
+  <group ns="tb08">
+    <param name="robot_description"
+           command="$(find xacro)/xacro --inorder '$(find coop_goal_nav)/urdf/tianbot_mini_run.urdf.xacro' prefix:=tb08 lidar_noise_stddev:=$(arg lidar_noise_stddev)" />
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+      <param name="rate" value="50" />
+    </node>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+      <param name="publish_frequency" type="double" value="50.0" />
+    </node>
+    <node name="spawn_tb08" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -model tb08 -param robot_description
+                -x $(arg tb08_x) -y $(arg tb08_y) -z 0 -Y $(arg tb08_yaw)" />
+    <node name="scan_inf_to_max" pkg="coop_goal_nav" type="scan_inf_to_max.py" output="screen">
+      <param name="input_topic" value="scan_raw" />
+      <param name="output_topic" value="scan" />
+    </node>
+  </group>
+
+  <group ns="tb10">
+    <param name="robot_description"
+           command="$(find xacro)/xacro --inorder '$(find coop_goal_nav)/urdf/tianbot_mini_run.urdf.xacro' prefix:=tb10 lidar_noise_stddev:=$(arg lidar_noise_stddev)" />
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+      <param name="rate" value="50" />
+    </node>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+      <param name="publish_frequency" type="double" value="50.0" />
+    </node>
+    <node name="spawn_tb10" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -model tb10 -param robot_description
+                -x $(arg tb10_x) -y $(arg tb10_y) -z 0 -Y $(arg tb10_yaw)" />
+    <node name="scan_inf_to_max" pkg="coop_goal_nav" type="scan_inf_to_max.py" output="screen">
+      <param name="input_topic" value="scan_raw" />
+      <param name="output_topic" value="scan" />
+    </node>
+  </group>
+
+  <group ns="tb12">
+    <param name="robot_description"
+           command="$(find xacro)/xacro --inorder '$(find coop_goal_nav)/urdf/tianbot_mini_run.urdf.xacro' prefix:=tb12 lidar_noise_stddev:=$(arg lidar_noise_stddev)" />
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+      <param name="rate" value="50" />
+    </node>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+      <param name="publish_frequency" type="double" value="50.0" />
+    </node>
+    <node name="spawn_tb12" pkg="gazebo_ros" type="spawn_model" output="screen"
+          args="-urdf -model tb12 -param robot_description
+                -x $(arg tb12_x) -y $(arg tb12_y) -z 0 -Y $(arg tb12_yaw)" />
+    <node name="scan_inf_to_max" pkg="coop_goal_nav" type="scan_inf_to_max.py" output="screen">
+      <param name="input_topic" value="scan_raw" />
+      <param name="output_topic" value="scan" />
+    </node>
+  </group>
+
+  <include file="$(find coop_goal_nav)/launch/robot_slam_nav.launch">
+    <arg name="robot_name" value="tb06" /><arg name="open_rviz" value="false" /><arg name="publish_odom_tf" value="false" />
+    <arg name="use_gmapping" value="$(eval str(arg('ideal_grid_profile')).lower() != 'true')" />
+    <arg name="nav_map_topic" value="$(arg nav_map_topic)" />
+    <arg name="gmapping_xmin" value="$(arg gmapping_xmin)" /><arg name="gmapping_ymin" value="$(arg gmapping_ymin)" />
+    <arg name="gmapping_xmax" value="$(arg gmapping_xmax)" /><arg name="gmapping_ymax" value="$(arg gmapping_ymax)" />
+    <arg name="configure_navfn_allow_unknown" value="$(arg configure_navfn_allow_unknown)" />
+    <arg name="navfn_allow_unknown" value="$(arg navfn_allow_unknown)" />
+    <arg name="move_base_planner_frequency" value="$(arg move_base_planner_frequency)" />
+    <arg name="stable_execution_profile" value="$(arg stable_execution_profile)" />
+  </include>
+  <include file="$(find coop_goal_nav)/launch/robot_slam_nav.launch">
+    <arg name="robot_name" value="tb08" /><arg name="open_rviz" value="false" /><arg name="publish_odom_tf" value="false" />
+    <arg name="use_gmapping" value="$(eval str(arg('ideal_grid_profile')).lower() != 'true')" />
+    <arg name="nav_map_topic" value="$(arg nav_map_topic)" />
+    <arg name="gmapping_xmin" value="$(arg gmapping_xmin)" /><arg name="gmapping_ymin" value="$(arg gmapping_ymin)" />
+    <arg name="gmapping_xmax" value="$(arg gmapping_xmax)" /><arg name="gmapping_ymax" value="$(arg gmapping_ymax)" />
+    <arg name="configure_navfn_allow_unknown" value="$(arg configure_navfn_allow_unknown)" />
+    <arg name="navfn_allow_unknown" value="$(arg navfn_allow_unknown)" />
+    <arg name="move_base_planner_frequency" value="$(arg move_base_planner_frequency)" />
+    <arg name="stable_execution_profile" value="$(arg stable_execution_profile)" />
+  </include>
+  <include file="$(find coop_goal_nav)/launch/robot_slam_nav.launch">
+    <arg name="robot_name" value="tb10" /><arg name="open_rviz" value="false" /><arg name="publish_odom_tf" value="false" />
+    <arg name="use_gmapping" value="$(eval str(arg('ideal_grid_profile')).lower() != 'true')" />
+    <arg name="nav_map_topic" value="$(arg nav_map_topic)" />
+    <arg name="gmapping_xmin" value="$(arg gmapping_xmin)" /><arg name="gmapping_ymin" value="$(arg gmapping_ymin)" />
+    <arg name="gmapping_xmax" value="$(arg gmapping_xmax)" /><arg name="gmapping_ymax" value="$(arg gmapping_ymax)" />
+    <arg name="configure_navfn_allow_unknown" value="$(arg configure_navfn_allow_unknown)" />
+    <arg name="navfn_allow_unknown" value="$(arg navfn_allow_unknown)" />
+    <arg name="move_base_planner_frequency" value="$(arg move_base_planner_frequency)" />
+    <arg name="stable_execution_profile" value="$(arg stable_execution_profile)" />
+  </include>
+  <include file="$(find coop_goal_nav)/launch/robot_slam_nav.launch">
+    <arg name="robot_name" value="tb12" /><arg name="open_rviz" value="false" /><arg name="publish_odom_tf" value="false" />
+    <arg name="use_gmapping" value="$(eval str(arg('ideal_grid_profile')).lower() != 'true')" />
+    <arg name="nav_map_topic" value="$(arg nav_map_topic)" />
+    <arg name="gmapping_xmin" value="$(arg gmapping_xmin)" /><arg name="gmapping_ymin" value="$(arg gmapping_ymin)" />
+    <arg name="gmapping_xmax" value="$(arg gmapping_xmax)" /><arg name="gmapping_ymax" value="$(arg gmapping_ymax)" />
+    <arg name="configure_navfn_allow_unknown" value="$(arg configure_navfn_allow_unknown)" />
+    <arg name="navfn_allow_unknown" value="$(arg navfn_allow_unknown)" />
+    <arg name="move_base_planner_frequency" value="$(arg move_base_planner_frequency)" />
+    <arg name="stable_execution_profile" value="$(arg stable_execution_profile)" />
+  </include>
+
+  <node if="$(arg open_rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find coop_goal_nav)/rviz/coop_goal_nav.rviz -f /world" />
+</launch>

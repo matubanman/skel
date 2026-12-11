@@ -1,0 +1,256 @@
+<launch>
+  <!-- coop_goal_nav_v2 决策节点(每车一个)。复用旧 skeleton_extractor/merger + gmapping/move_base。
+       需先 catkin_make 生成 Port/PortArray/RobotIntent 消息。 -->
+  <arg name="robots" default="tb06 tb08 tb10 tb12"/>
+  <!-- Real platform currently has tb06/tb08/tb10.  Keep four robots enabled
+       by default so every existing Gazebo experiment remains unchanged. -->
+  <arg name="enable_tb12" default="true"/>
+  <!-- Physical four-robot set uses tb09 instead of the simulation-only tb12. -->
+  <arg name="enable_tb09" default="false"/>
+  <arg name="world_frame" default="world"/>
+  <!-- Optional scene-scale overrides loaded after the canonical defaults.
+       The empty overlay preserves all historical launch behaviour. -->
+  <arg name="params_overlay_file"
+       default="$(find coop_goal_nav_v2)/config/params_overlay_empty.yaml"/>
+  <!-- true: consume changed-only CompactGraph topics; false: legacy
+       MarkerArray + PoseArray transport. Core decision logic is identical. -->
+  <arg name="compact_comm_enable" default="true"/>
+  <arg name="select_mode" default="greedy"/>   <!-- nearest|goc(gog)|goc_plus|greedy|bellman|bellman_only -->
+  <arg name="joint_port_assignment_enable" default="false"/>
+  <arg name="joint_reward_model" default="legacy"/> <!-- legacy|route_information -->
+  <arg name="joint_epoch_sec" default="2.0"/>
+  <arg name="joint_max_age_sec" default="5.0"/>
+  <arg name="goc_plus_probe_distance_m" default="1.0"/>
+  <arg name="goc_plus_max_topology_detour_m" default="15.0"/>
+  <arg name="goc_plus_goal_tie_margin_m" default="0.5"/>
+  <arg name="bellman_adaptive_enable" default="true"/>
+  <!-- A challenger must exceed the committed port by this score margin for
+       this many consecutive decision ticks before a switch is accepted. -->
+  <arg name="bellman_hysteresis" default="0.15"/>
+  <arg name="bellman_switch_ticks" default="3"/>
+  <arg name="goal_port_priority_enable" default="true"/> <!-- nearest完整消融时设false；默认不改正常算法 -->
+  <!-- EXPAND strategic-port commitment.  Set approach_reselect=false and a
+       very large timeout to keep the selected port until APPROACH+PROBE
+       completes.  Safety invalidation (CLOSED/DEAD/disconnected/route
+       failure) still releases the commitment.  Do not use timeout=0: the
+       current controller interprets it as an immediate timeout. -->
+  <arg name="expand_approach_reselect" default="true"/>
+  <arg name="expand_commitment_timeout_sec" default="60.0"/>
+  <!-- Boundary arena is scene geometry used only for boundary-side/progress
+       scoring.  Defaults preserve trapmaze; scene wrappers may override it. -->
+  <arg name="arena_x_min" default="-13.5"/>
+  <arg name="arena_x_max" default="12.45"/>
+  <arg name="arena_y_min" default="-13.0"/>
+  <arg name="arena_y_max" default="13.15"/>
+
+  <arg name="use_actionlib" default="true"/>  <!-- 网格模拟器无 move_base action -> 设 false 走话题 -->
+  <!-- 默认 false：TF 后的 SLAM 位姿同时用于规划和到达判定。
+       仅当 Gazebo 差速插件明确配置 odometrySource=world 时可设 true；
+       此时 raw odom 数值只参与任务到达终止，不参与规划、端口或动作目标。 -->
+  <arg name="use_world_source_odom_for_arrival" default="false"/>
+  <!-- Mission-level terminal condition only.  Keep the generic launch default
+       aligned with config/params.yaml; experiment runners may override it to
+       match their metrics recorder. -->
+  <arg name="mission_goal_tolerance_m" default="0.35"/>
+  <!-- Keep the generic/grid launch backward compatible.  Gazebo's stable
+       experiment runner sets this to the global inflation radius (0.20 m). -->
+  <arg name="route_min_clearance_m" default="0.0"/>
+  <!-- These bounds are inactive while route_min_clearance_m=0.  When the
+       conservative contour temporarily contains the robot start, only a
+       short known/free target that monotonically increases clearance is used. -->
+  <arg name="route_clearance_escape_min_m" default="0.25"/>
+  <arg name="route_clearance_escape_max_m" default="0.60"/>
+  <!-- true: skeleton-guided rolling reachable subgoals; false: retain the
+       strategic skeleton/port decision but dispatch its final endpoint
+       directly to move_base (guide-execute ablation). -->
+  <arg name="guide_execute_enable" default="true"/>
+  <!-- false keeps decision/perception/cooperation active while guaranteeing
+       that this launch does not dispatch or cancel move_base goals. -->
+  <arg name="dispatch_enable" default="true"/>
+
+
+  <group ns="tb06">
+    <node pkg="coop_goal_nav_v2" type="decision_node.py" name="decision_v2" output="screen">
+      <rosparam command="load" file="$(find coop_goal_nav_v2)/config/params.yaml"/>
+      <rosparam command="load" file="$(arg params_overlay_file)"/>
+      <param name="robot_name" value="tb06"/>
+      <param name="robots" value="$(arg robots)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="compact_comm_enable" value="$(arg compact_comm_enable)"/>
+      <param name="bellman/select_mode" value="$(arg select_mode)"/>
+      <param name="bellman/joint_reward_model" value="$(arg joint_reward_model)"/>
+      <param name="expand/joint_assignment_enable" value="$(arg joint_port_assignment_enable)"/>
+      <param name="expand/joint_epoch_sec" value="$(arg joint_epoch_sec)"/>
+      <param name="expand/joint_max_age_sec" value="$(arg joint_max_age_sec)"/>
+      <param name="bellman/adaptive_enable" value="$(arg bellman_adaptive_enable)"/>
+      <param name="bellman/hysteresis" value="$(arg bellman_hysteresis)"/>
+      <param name="bellman/switch_ticks" value="$(arg bellman_switch_ticks)"/>
+      <param name="bellman/goc_plus_probe_distance_m" value="$(arg goc_plus_probe_distance_m)"/>
+      <param name="bellman/goc_plus_max_topology_detour_m" value="$(arg goc_plus_max_topology_detour_m)"/>
+      <param name="bellman/goc_plus_goal_tie_margin_m" value="$(arg goc_plus_goal_tie_margin_m)"/>
+      <param name="expand/goal_port_priority_enable" value="$(arg goal_port_priority_enable)"/>
+      <param name="expand/approach_reselect" value="$(arg expand_approach_reselect)"/>
+      <param name="expand/commitment_timeout_sec" value="$(arg expand_commitment_timeout_sec)"/>
+      <param name="boundary/arena_x_min" value="$(arg arena_x_min)"/>
+      <param name="boundary/arena_x_max" value="$(arg arena_x_max)"/>
+      <param name="boundary/arena_y_min" value="$(arg arena_y_min)"/>
+      <param name="boundary/arena_y_max" value="$(arg arena_y_max)"/>
+      <param name="route_follow/use_actionlib" value="$(arg use_actionlib)"/>
+      <param name="route_follow/min_clearance_m" value="$(arg route_min_clearance_m)"/>
+      <param name="route_follow/clearance_escape_min_m" value="$(arg route_clearance_escape_min_m)"/>
+      <param name="route_follow/clearance_escape_max_m" value="$(arg route_clearance_escape_max_m)"/>
+      <param name="route_follow/guide_execute_enable" value="$(arg guide_execute_enable)"/>
+      <param name="route_follow/dispatch_enable" value="$(arg dispatch_enable)"/>
+      <param name="reachability/use_world_source_odom_for_arrival" value="$(arg use_world_source_odom_for_arrival)"/>
+      <param name="reachability/reached_tol_m" value="$(arg mission_goal_tolerance_m)"/>
+    </node>
+  </group>
+
+  <group ns="tb08">
+    <node pkg="coop_goal_nav_v2" type="decision_node.py" name="decision_v2" output="screen">
+      <rosparam command="load" file="$(find coop_goal_nav_v2)/config/params.yaml"/>
+      <rosparam command="load" file="$(arg params_overlay_file)"/>
+      <param name="robot_name" value="tb08"/>
+      <param name="robots" value="$(arg robots)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="compact_comm_enable" value="$(arg compact_comm_enable)"/>
+      <param name="bellman/select_mode" value="$(arg select_mode)"/>
+      <param name="bellman/joint_reward_model" value="$(arg joint_reward_model)"/>
+      <param name="expand/joint_assignment_enable" value="$(arg joint_port_assignment_enable)"/>
+      <param name="expand/joint_epoch_sec" value="$(arg joint_epoch_sec)"/>
+      <param name="expand/joint_max_age_sec" value="$(arg joint_max_age_sec)"/>
+      <param name="bellman/adaptive_enable" value="$(arg bellman_adaptive_enable)"/>
+      <param name="bellman/hysteresis" value="$(arg bellman_hysteresis)"/>
+      <param name="bellman/switch_ticks" value="$(arg bellman_switch_ticks)"/>
+      <param name="bellman/goc_plus_probe_distance_m" value="$(arg goc_plus_probe_distance_m)"/>
+      <param name="bellman/goc_plus_max_topology_detour_m" value="$(arg goc_plus_max_topology_detour_m)"/>
+      <param name="bellman/goc_plus_goal_tie_margin_m" value="$(arg goc_plus_goal_tie_margin_m)"/>
+      <param name="expand/goal_port_priority_enable" value="$(arg goal_port_priority_enable)"/>
+      <param name="expand/approach_reselect" value="$(arg expand_approach_reselect)"/>
+      <param name="expand/commitment_timeout_sec" value="$(arg expand_commitment_timeout_sec)"/>
+      <param name="boundary/arena_x_min" value="$(arg arena_x_min)"/>
+      <param name="boundary/arena_x_max" value="$(arg arena_x_max)"/>
+      <param name="boundary/arena_y_min" value="$(arg arena_y_min)"/>
+      <param name="boundary/arena_y_max" value="$(arg arena_y_max)"/>
+      <param name="route_follow/use_actionlib" value="$(arg use_actionlib)"/>
+      <param name="route_follow/min_clearance_m" value="$(arg route_min_clearance_m)"/>
+      <param name="route_follow/clearance_escape_min_m" value="$(arg route_clearance_escape_min_m)"/>
+      <param name="route_follow/clearance_escape_max_m" value="$(arg route_clearance_escape_max_m)"/>
+      <param name="route_follow/guide_execute_enable" value="$(arg guide_execute_enable)"/>
+      <param name="route_follow/dispatch_enable" value="$(arg dispatch_enable)"/>
+      <param name="reachability/use_world_source_odom_for_arrival" value="$(arg use_world_source_odom_for_arrival)"/>
+      <param name="reachability/reached_tol_m" value="$(arg mission_goal_tolerance_m)"/>
+    </node>
+  </group>
+
+  <group ns="tb10">
+    <node pkg="coop_goal_nav_v2" type="decision_node.py" name="decision_v2" output="screen">
+      <rosparam command="load" file="$(find coop_goal_nav_v2)/config/params.yaml"/>
+      <rosparam command="load" file="$(arg params_overlay_file)"/>
+      <param name="robot_name" value="tb10"/>
+      <param name="robots" value="$(arg robots)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="compact_comm_enable" value="$(arg compact_comm_enable)"/>
+      <param name="bellman/select_mode" value="$(arg select_mode)"/>
+      <param name="bellman/joint_reward_model" value="$(arg joint_reward_model)"/>
+      <param name="expand/joint_assignment_enable" value="$(arg joint_port_assignment_enable)"/>
+      <param name="expand/joint_epoch_sec" value="$(arg joint_epoch_sec)"/>
+      <param name="expand/joint_max_age_sec" value="$(arg joint_max_age_sec)"/>
+      <param name="bellman/adaptive_enable" value="$(arg bellman_adaptive_enable)"/>
+      <param name="bellman/hysteresis" value="$(arg bellman_hysteresis)"/>
+      <param name="bellman/switch_ticks" value="$(arg bellman_switch_ticks)"/>
+      <param name="bellman/goc_plus_probe_distance_m" value="$(arg goc_plus_probe_distance_m)"/>
+      <param name="bellman/goc_plus_max_topology_detour_m" value="$(arg goc_plus_max_topology_detour_m)"/>
+      <param name="bellman/goc_plus_goal_tie_margin_m" value="$(arg goc_plus_goal_tie_margin_m)"/>
+      <param name="expand/goal_port_priority_enable" value="$(arg goal_port_priority_enable)"/>
+      <param name="expand/approach_reselect" value="$(arg expand_approach_reselect)"/>
+      <param name="expand/commitment_timeout_sec" value="$(arg expand_commitment_timeout_sec)"/>
+      <param name="boundary/arena_x_min" value="$(arg arena_x_min)"/>
+      <param name="boundary/arena_x_max" value="$(arg arena_x_max)"/>
+      <param name="boundary/arena_y_min" value="$(arg arena_y_min)"/>
+      <param name="boundary/arena_y_max" value="$(arg arena_y_max)"/>
+      <param name="route_follow/use_actionlib" value="$(arg use_actionlib)"/>
+      <param name="route_follow/min_clearance_m" value="$(arg route_min_clearance_m)"/>
+      <param name="route_follow/clearance_escape_min_m" value="$(arg route_clearance_escape_min_m)"/>
+      <param name="route_follow/clearance_escape_max_m" value="$(arg route_clearance_escape_max_m)"/>
+      <param name="route_follow/guide_execute_enable" value="$(arg guide_execute_enable)"/>
+      <param name="route_follow/dispatch_enable" value="$(arg dispatch_enable)"/>
+      <param name="reachability/use_world_source_odom_for_arrival" value="$(arg use_world_source_odom_for_arrival)"/>
+      <param name="reachability/reached_tol_m" value="$(arg mission_goal_tolerance_m)"/>
+    </node>
+  </group>
+
+  <group ns="tb09" if="$(arg enable_tb09)">
+    <node pkg="coop_goal_nav_v2" type="decision_node.py" name="decision_v2" output="screen">
+      <rosparam command="load" file="$(find coop_goal_nav_v2)/config/params.yaml"/>
+      <rosparam command="load" file="$(arg params_overlay_file)"/>
+      <param name="robot_name" value="tb09"/>
+      <param name="robots" value="$(arg robots)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="compact_comm_enable" value="$(arg compact_comm_enable)"/>
+      <param name="bellman/select_mode" value="$(arg select_mode)"/>
+      <param name="bellman/joint_reward_model" value="$(arg joint_reward_model)"/>
+      <param name="expand/joint_assignment_enable" value="$(arg joint_port_assignment_enable)"/>
+      <param name="expand/joint_epoch_sec" value="$(arg joint_epoch_sec)"/>
+      <param name="expand/joint_max_age_sec" value="$(arg joint_max_age_sec)"/>
+      <param name="bellman/adaptive_enable" value="$(arg bellman_adaptive_enable)"/>
+      <param name="bellman/hysteresis" value="$(arg bellman_hysteresis)"/>
+      <param name="bellman/switch_ticks" value="$(arg bellman_switch_ticks)"/>
+      <param name="bellman/goc_plus_probe_distance_m" value="$(arg goc_plus_probe_distance_m)"/>
+      <param name="bellman/goc_plus_max_topology_detour_m" value="$(arg goc_plus_max_topology_detour_m)"/>
+      <param name="bellman/goc_plus_goal_tie_margin_m" value="$(arg goc_plus_goal_tie_margin_m)"/>
+      <param name="expand/goal_port_priority_enable" value="$(arg goal_port_priority_enable)"/>
+      <param name="expand/approach_reselect" value="$(arg expand_approach_reselect)"/>
+      <param name="expand/commitment_timeout_sec" value="$(arg expand_commitment_timeout_sec)"/>
+      <param name="boundary/arena_x_min" value="$(arg arena_x_min)"/>
+      <param name="boundary/arena_x_max" value="$(arg arena_x_max)"/>
+      <param name="boundary/arena_y_min" value="$(arg arena_y_min)"/>
+      <param name="boundary/arena_y_max" value="$(arg arena_y_max)"/>
+      <param name="route_follow/use_actionlib" value="$(arg use_actionlib)"/>
+      <param name="route_follow/min_clearance_m" value="$(arg route_min_clearance_m)"/>
+      <param name="route_follow/clearance_escape_min_m" value="$(arg route_clearance_escape_min_m)"/>
+      <param name="route_follow/clearance_escape_max_m" value="$(arg route_clearance_escape_max_m)"/>
+      <param name="route_follow/guide_execute_enable" value="$(arg guide_execute_enable)"/>
+      <param name="route_follow/dispatch_enable" value="$(arg dispatch_enable)"/>
+      <param name="reachability/use_world_source_odom_for_arrival" value="$(arg use_world_source_odom_for_arrival)"/>
+      <param name="reachability/reached_tol_m" value="$(arg mission_goal_tolerance_m)"/>
+    </node>
+  </group>
+
+  <group ns="tb12" if="$(arg enable_tb12)">
+    <node pkg="coop_goal_nav_v2" type="decision_node.py" name="decision_v2" output="screen">
+      <rosparam command="load" file="$(find coop_goal_nav_v2)/config/params.yaml"/>
+      <rosparam command="load" file="$(arg params_overlay_file)"/>
+      <param name="robot_name" value="tb12"/>
+      <param name="robots" value="$(arg robots)"/>
+      <param name="world_frame" value="$(arg world_frame)"/>
+      <param name="compact_comm_enable" value="$(arg compact_comm_enable)"/>
+      <param name="bellman/select_mode" value="$(arg select_mode)"/>
+      <param name="bellman/joint_reward_model" value="$(arg joint_reward_model)"/>
+      <param name="expand/joint_assignment_enable" value="$(arg joint_port_assignment_enable)"/>
+      <param name="expand/joint_epoch_sec" value="$(arg joint_epoch_sec)"/>
+      <param name="expand/joint_max_age_sec" value="$(arg joint_max_age_sec)"/>
+      <param name="bellman/adaptive_enable" value="$(arg bellman_adaptive_enable)"/>
+      <param name="bellman/hysteresis" value="$(arg bellman_hysteresis)"/>
+      <param name="bellman/switch_ticks" value="$(arg bellman_switch_ticks)"/>
+      <param name="bellman/goc_plus_probe_distance_m" value="$(arg goc_plus_probe_distance_m)"/>
+      <param name="bellman/goc_plus_max_topology_detour_m" value="$(arg goc_plus_max_topology_detour_m)"/>
+      <param name="bellman/goc_plus_goal_tie_margin_m" value="$(arg goc_plus_goal_tie_margin_m)"/>
+      <param name="expand/goal_port_priority_enable" value="$(arg goal_port_priority_enable)"/>
+      <param name="expand/approach_reselect" value="$(arg expand_approach_reselect)"/>
+      <param name="expand/commitment_timeout_sec" value="$(arg expand_commitment_timeout_sec)"/>
+      <param name="boundary/arena_x_min" value="$(arg arena_x_min)"/>
+      <param name="boundary/arena_x_max" value="$(arg arena_x_max)"/>
+      <param name="boundary/arena_y_min" value="$(arg arena_y_min)"/>
+      <param name="boundary/arena_y_max" value="$(arg arena_y_max)"/>
+      <param name="route_follow/use_actionlib" value="$(arg use_actionlib)"/>
+      <param name="route_follow/min_clearance_m" value="$(arg route_min_clearance_m)"/>
+      <param name="route_follow/clearance_escape_min_m" value="$(arg route_clearance_escape_min_m)"/>
+      <param name="route_follow/clearance_escape_max_m" value="$(arg route_clearance_escape_max_m)"/>
+      <param name="route_follow/guide_execute_enable" value="$(arg guide_execute_enable)"/>
+      <param name="route_follow/dispatch_enable" value="$(arg dispatch_enable)"/>
+      <param name="reachability/use_world_source_odom_for_arrival" value="$(arg use_world_source_odom_for_arrival)"/>
+      <param name="reachability/reached_tol_m" value="$(arg mission_goal_tolerance_m)"/>
+    </node>
+  </group>
+</launch>

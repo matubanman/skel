@@ -1,0 +1,1464 @@
+<sdf version='1.6'>
+  <world name='default'>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose frame=''>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></collision>
+        <visual name='visual'><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <physics name='default_physics' default='0' type='ode'>
+      <max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor><real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene><ambient>0.4 0.4 0.4 1</ambient><background>0.7 0.7 0.7 1</background><shadows>1</shadows></scene>
+    <model name='wall_000'>
+      <static>1</static>
+      <pose frame=''>0.0 12.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>24.15 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>24.15 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_001'>
+      <static>1</static>
+      <pose frame=''>0.0 -12.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>24.15 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>24.15 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_002'>
+      <static>1</static>
+      <pose frame=''>-12.0 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 24.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 24.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_003'>
+      <static>1</static>
+      <pose frame=''>12.0 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 24.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 24.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_004'>
+      <static>1</static>
+      <pose frame=''>-11.0769 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_005'>
+      <static>1</static>
+      <pose frame=''>-10.1538 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_006'>
+      <static>1</static>
+      <pose frame=''>-10.1538 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_007'>
+      <static>1</static>
+      <pose frame=''>-10.1538 -3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_008'>
+      <static>1</static>
+      <pose frame=''>-10.1538 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_009'>
+      <static>1</static>
+      <pose frame=''>-10.1538 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_010'>
+      <static>1</static>
+      <pose frame=''>-10.1538 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_011'>
+      <static>1</static>
+      <pose frame=''>-10.1538 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_012'>
+      <static>1</static>
+      <pose frame=''>-10.1538 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_013'>
+      <static>1</static>
+      <pose frame=''>-9.2308 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_014'>
+      <static>1</static>
+      <pose frame=''>-8.3077 -9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_015'>
+      <static>1</static>
+      <pose frame=''>-9.2308 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_016'>
+      <static>1</static>
+      <pose frame=''>-8.3077 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_017'>
+      <static>1</static>
+      <pose frame=''>-8.3077 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_018'>
+      <static>1</static>
+      <pose frame=''>-8.3077 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_019'>
+      <static>1</static>
+      <pose frame=''>-9.2308 2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_020'>
+      <static>1</static>
+      <pose frame=''>-9.2308 4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_021'>
+      <static>1</static>
+      <pose frame=''>-8.3077 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_022'>
+      <static>1</static>
+      <pose frame=''>-9.2308 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_023'>
+      <static>1</static>
+      <pose frame=''>-8.3077 11.0769 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_024'>
+      <static>1</static>
+      <pose frame=''>-6.4615 -9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_025'>
+      <static>1</static>
+      <pose frame=''>-6.4615 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_026'>
+      <static>1</static>
+      <pose frame=''>-7.3846 -6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_027'>
+      <static>1</static>
+      <pose frame=''>-7.3846 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_028'>
+      <static>1</static>
+      <pose frame=''>-6.4615 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_029'>
+      <static>1</static>
+      <pose frame=''>-6.4615 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_030'>
+      <static>1</static>
+      <pose frame=''>-7.3846 2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_031'>
+      <static>1</static>
+      <pose frame=''>-6.4615 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_032'>
+      <static>1</static>
+      <pose frame=''>-7.3846 4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_033'>
+      <static>1</static>
+      <pose frame=''>-7.3846 6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_034'>
+      <static>1</static>
+      <pose frame=''>-7.3846 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_035'>
+      <static>1</static>
+      <pose frame=''>-6.4615 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_036'>
+      <static>1</static>
+      <pose frame=''>-5.5385 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_037'>
+      <static>1</static>
+      <pose frame=''>-4.6154 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_038'>
+      <static>1</static>
+      <pose frame=''>-5.5385 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_039'>
+      <static>1</static>
+      <pose frame=''>-5.5385 -2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_040'>
+      <static>1</static>
+      <pose frame=''>-5.5385 0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_041'>
+      <static>1</static>
+      <pose frame=''>-4.6154 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_042'>
+      <static>1</static>
+      <pose frame=''>-4.6154 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_043'>
+      <static>1</static>
+      <pose frame=''>-4.6154 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_044'>
+      <static>1</static>
+      <pose frame=''>-5.5385 6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_045'>
+      <static>1</static>
+      <pose frame=''>-4.6154 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_046'>
+      <static>1</static>
+      <pose frame=''>-5.5385 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_047'>
+      <static>1</static>
+      <pose frame=''>-3.6923 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_048'>
+      <static>1</static>
+      <pose frame=''>-3.6923 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_049'>
+      <static>1</static>
+      <pose frame=''>-2.7692 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_050'>
+      <static>1</static>
+      <pose frame=''>-3.6923 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_051'>
+      <static>1</static>
+      <pose frame=''>-2.7692 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_052'>
+      <static>1</static>
+      <pose frame=''>-3.6923 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_053'>
+      <static>1</static>
+      <pose frame=''>-2.7692 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_054'>
+      <static>1</static>
+      <pose frame=''>-2.7692 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_055'>
+      <static>1</static>
+      <pose frame=''>-2.7692 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_056'>
+      <static>1</static>
+      <pose frame=''>-2.7692 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_057'>
+      <static>1</static>
+      <pose frame=''>-2.7692 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_058'>
+      <static>1</static>
+      <pose frame=''>-3.6923 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_059'>
+      <static>1</static>
+      <pose frame=''>-0.9231 -11.0769 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_060'>
+      <static>1</static>
+      <pose frame=''>-1.8462 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_061'>
+      <static>1</static>
+      <pose frame=''>-1.8462 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_062'>
+      <static>1</static>
+      <pose frame=''>-0.9231 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_063'>
+      <static>1</static>
+      <pose frame=''>-1.8462 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_064'>
+      <static>1</static>
+      <pose frame=''>-0.9231 -3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_065'>
+      <static>1</static>
+      <pose frame=''>-1.8462 0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_066'>
+      <static>1</static>
+      <pose frame=''>-1.8462 2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_067'>
+      <static>1</static>
+      <pose frame=''>-0.9231 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_068'>
+      <static>1</static>
+      <pose frame=''>-0.9231 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_069'>
+      <static>1</static>
+      <pose frame=''>-0.9231 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_070'>
+      <static>1</static>
+      <pose frame=''>0.0 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_071'>
+      <static>1</static>
+      <pose frame=''>0.0 -6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_072'>
+      <static>1</static>
+      <pose frame=''>0.0 -2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_073'>
+      <static>1</static>
+      <pose frame=''>0.9231 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_074'>
+      <static>1</static>
+      <pose frame=''>0.0 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_075'>
+      <static>1</static>
+      <pose frame=''>0.0 0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_076'>
+      <static>1</static>
+      <pose frame=''>0.0 2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_077'>
+      <static>1</static>
+      <pose frame=''>0.9231 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_078'>
+      <static>1</static>
+      <pose frame=''>0.9231 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_079'>
+      <static>1</static>
+      <pose frame=''>0.0 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_080'>
+      <static>1</static>
+      <pose frame=''>0.9231 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_081'>
+      <static>1</static>
+      <pose frame=''>1.8462 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_082'>
+      <static>1</static>
+      <pose frame=''>1.8462 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_083'>
+      <static>1</static>
+      <pose frame=''>1.8462 -6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_084'>
+      <static>1</static>
+      <pose frame=''>1.8462 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_085'>
+      <static>1</static>
+      <pose frame=''>2.7692 -3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_086'>
+      <static>1</static>
+      <pose frame=''>1.8462 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_087'>
+      <static>1</static>
+      <pose frame=''>2.7692 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_088'>
+      <static>1</static>
+      <pose frame=''>1.8462 2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_089'>
+      <static>1</static>
+      <pose frame=''>2.7692 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_090'>
+      <static>1</static>
+      <pose frame=''>1.8462 6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_091'>
+      <static>1</static>
+      <pose frame=''>2.7692 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_092'>
+      <static>1</static>
+      <pose frame=''>1.8462 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_093'>
+      <static>1</static>
+      <pose frame=''>3.6923 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_094'>
+      <static>1</static>
+      <pose frame=''>3.6923 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_095'>
+      <static>1</static>
+      <pose frame=''>4.6154 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_096'>
+      <static>1</static>
+      <pose frame=''>4.6154 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_097'>
+      <static>1</static>
+      <pose frame=''>3.6923 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_098'>
+      <static>1</static>
+      <pose frame=''>4.6154 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_099'>
+      <static>1</static>
+      <pose frame=''>3.6923 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_100'>
+      <static>1</static>
+      <pose frame=''>3.6923 0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_101'>
+      <static>1</static>
+      <pose frame=''>3.6923 4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_102'>
+      <static>1</static>
+      <pose frame=''>3.6923 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_103'>
+      <static>1</static>
+      <pose frame=''>3.6923 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_104'>
+      <static>1</static>
+      <pose frame=''>5.5385 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_105'>
+      <static>1</static>
+      <pose frame=''>6.4615 -9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_106'>
+      <static>1</static>
+      <pose frame=''>6.4615 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_107'>
+      <static>1</static>
+      <pose frame=''>6.4615 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_108'>
+      <static>1</static>
+      <pose frame=''>5.5385 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_109'>
+      <static>1</static>
+      <pose frame=''>5.5385 -2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_110'>
+      <static>1</static>
+      <pose frame=''>5.5385 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_111'>
+      <static>1</static>
+      <pose frame=''>6.4615 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_112'>
+      <static>1</static>
+      <pose frame=''>6.4615 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_113'>
+      <static>1</static>
+      <pose frame=''>5.5385 4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_114'>
+      <static>1</static>
+      <pose frame=''>5.5385 6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_115'>
+      <static>1</static>
+      <pose frame=''>6.4615 7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_116'>
+      <static>1</static>
+      <pose frame=''>6.4615 9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_117'>
+      <static>1</static>
+      <pose frame=''>5.5385 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_118'>
+      <static>1</static>
+      <pose frame=''>7.3846 -10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_119'>
+      <static>1</static>
+      <pose frame=''>8.3077 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_120'>
+      <static>1</static>
+      <pose frame=''>8.3077 -5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_121'>
+      <static>1</static>
+      <pose frame=''>8.3077 -3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_122'>
+      <static>1</static>
+      <pose frame=''>7.3846 -2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_123'>
+      <static>1</static>
+      <pose frame=''>7.3846 -0.9231 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_124'>
+      <static>1</static>
+      <pose frame=''>8.3077 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_125'>
+      <static>1</static>
+      <pose frame=''>8.3077 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_126'>
+      <static>1</static>
+      <pose frame=''>7.3846 4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_127'>
+      <static>1</static>
+      <pose frame=''>8.3077 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_128'>
+      <static>1</static>
+      <pose frame=''>7.3846 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_129'>
+      <static>1</static>
+      <pose frame=''>7.3846 10.1538 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_130'>
+      <static>1</static>
+      <pose frame=''>10.1538 -9.2308 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_131'>
+      <static>1</static>
+      <pose frame=''>9.2308 -8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_132'>
+      <static>1</static>
+      <pose frame=''>10.1538 -7.3846 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_133'>
+      <static>1</static>
+      <pose frame=''>9.2308 -2.7692 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_134'>
+      <static>1</static>
+      <pose frame=''>10.1538 -1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_135'>
+      <static>1</static>
+      <pose frame=''>10.1538 0.0 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_136'>
+      <static>1</static>
+      <pose frame=''>10.1538 1.8462 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_137'>
+      <static>1</static>
+      <pose frame=''>10.1538 3.6923 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_138'>
+      <static>1</static>
+      <pose frame=''>10.1538 5.5385 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_139'>
+      <static>1</static>
+      <pose frame=''>9.2308 6.4615 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_140'>
+      <static>1</static>
+      <pose frame=''>9.2308 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_141'>
+      <static>1</static>
+      <pose frame=''>10.1538 11.0769 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.15 1.9962 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_142'>
+      <static>1</static>
+      <pose frame=''>11.0769 -4.6154 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+    <model name='wall_143'>
+      <static>1</static>
+      <pose frame=''>11.0769 8.3077 1.25 0 -0 0</pose>
+      <link name='link'>
+        <collision name='c'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.9962 0.15 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

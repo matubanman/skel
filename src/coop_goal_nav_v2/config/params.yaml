@@ -1,0 +1,191 @@
+# coop_goal_nav_v2 参数(8 组,取代旧 ~280 散乱参数)。
+# 每组对应一个库模块;每参数:类型/默认/单位/含义见注释。decision_v2.launch 用 rosparam load 挂到各车私有命名空间。
+
+frontier:                      # -> FrontierDetector(只答"本车可达前沿",不截断/不打分/不融合)
+  min_area_cells: 4            # int, cell, 前沿最小像元(噪声地板,补订#11)
+  min_length_m: 0.40           # float, m, 墙边裁剪后前沿簇最小长度；抑制激光阴影产生的短碎片
+  min_unknown_contact_cells: 2 # int, cell, 接触未知最少像元
+  min_obstacle_dist_m: 0.35    # float, m, 原始前沿像元和安全点均须满足；先裁掉贴墙前沿再聚簇
+  inset_m: 0.35                # float, m, 前沿代表点沿 -outward 内移到已知自由区距离(旧版 mos_goal_inset_m)
+
+port_registry:                 # -> PortRegistry(显式持久;稳定 uid;四态融合;跨 uid 合并)
+  assoc_radius_m: 0.6          # float, m, 仅数据关联/跨 uid 合并;严禁用于删候选(补订#4/#14)
+  match_dir_tol_deg: 45.0      # float, deg, 朝向夹角阈(去重/合并综合项)
+  canonical_uid_rule: min_lex  # str, 确定性规范 uid(alias 集字典序最小,补订#14)
+  # 静态地图探索中“某车已知内部”是单调证据：任一一手 CLOSED/DEAD 都否决该物理端口，
+  # 不允许另一车因地图滞后持续发布较新 OPEN 而把内部点重新放回候选。
+  reopen_on_firsthand_open: false
+
+boundary:                      # -> BoundaryController(照搬 v1 _boundary_filter_and_score_frontiers 软评分)
+  meet_radius_m: 1.2           # float, m, 骨架连队友退出半径(BOUNDARY 唯一退出;§2.2)
+  # v1 边界方向软评分权重(照搬 v1 默认):score = w_progress·前进 + w_alignment·切向 - w_band·离墙
+  #                                            - band_excess·超带 - w_distance·d + w_area·log1p(area)
+  w_progress: 3.0              # float, 朝目标角推进权(旧版 w_boundary_progress)
+  w_alignment: 2.0             # float, 沿扫描切向对齐权(旧版 w_boundary_alignment)
+  w_band: 1.2                  # float, 离本侧墙惩罚权(旧版 w_boundary_band)
+  band_excess_penalty: 0.8     # float, 1/m, 超边界带每米额外惩罚(旧版 boundary_band_excess_penalty)
+  w_distance: 0.25             # float, 1/m, 距离惩罚权(旧版 w_boundary_distance)
+  w_area: 0.05                 # float, 前沿规模权(旧版 w_boundary_area)
+  boundary_band_m: 1.6         # float, m, 边界带宽(旧版 boundary_band)
+  turnback_enable: true        # bool, 防掉头硬门:前向一律排回头前,死胡同才回头(旧版 anti_turnback_enable)
+  turnback_angle_deg: 120.0    # float, deg, 偏离切向超此角=回头候选(旧版 anti_turnback_angle_deg)
+  turnback_min_dist_m: 0.8     # float, m, 近点不判回头(旧版 anti_turnback_min_dist_m)
+  waypoint_step_m: 1.4         # float, m, 无前沿时沿边界线步进(旧版 boundary_waypoint_step)
+  # 竞技场外接矩形(map 已知固定范围,仅用于分侧+顺时针进度偏置;非导航航点)。
+  # 【实测 /grid_sim/true_map 自由空间外接框:x[-13.5,12.45] y[-13.0,13.15]】——起点 ±11.08 离墙约 1.4~2.4m。
+  arena_x_min: -13.5
+  arena_x_max: 12.45
+  arena_y_min: -13.0
+  arena_y_max: 13.15
+
+bellman:                       # -> BellmanSelector(收候选集打分选点;不判存在)
+  select_mode: greedy          # str, nearest|goc(gog)|goc_plus|greedy|bellman|bellman_only
+  # 三种价值模式共用的端口即时奖励（方向和推进均为有符号量，背离目标会直接扣分）:
+  # s_T=w_goal(t)/w_goal_max, s_I=w_info(t)/w_info_max
+  # R = w_goal(t)*exp(-d_goal/goal_scale_m)
+  #     + s_T*[w_goaldir*goal_alignment
+  #            + w_goal_progress*tanh(goal_progress/goal_progress_scale_m)]
+  #     + w_info(t)*unknown_ratio + s_I*w_depth*unknown_depth
+  #     - w_risk*dead_end_risk - w_conf*conflict
+  length_L_m: 800.0            # float, m, 保留共享骨架远端口价值；端口取舍主要由目标/信息/风险模型决定
+  goal_scale_m: 8.0            # float, m, 目标吸引项 exp(-d_goal/goal_scale_m) 的衰减尺度（三模式共用）
+  w_goal: 5.0                  # float, adaptive_enable=false 时使用的固定 goal_pull 权
+  w_goaldir: 1.0               # float, outward 与“端口->目标”有符号余弦权；反向为负
+  w_goal_progress: 1.0         # float, probe 后相对当前位置接近目标的有符号推进权
+  goal_progress_scale_m: 1.0   # float, m, tanh 推进归一化尺度
+  w_info: 1.5                  # float, adaptive_enable=false 时使用的固定 info 权
+  # 论文自适应参数（式 rho、ell、eta、w_T(t)、w_I(t)）:
+  # rho = known_area_m2/adaptive_task_area_m2
+  # ell = 1-exp(-累计行驶距离/adaptive_path_scale_m)
+  # eta = clip(adaptive_beta*rho + (1-adaptive_beta)*ell, 0, 1)
+  # w_goal(t) = w_goal_min + (w_goal_max-w_goal_min)*eta
+  # w_info(t) = w_info_max - (w_info_max-w_info_min)*eta
+  adaptive_enable: true        # bool, true=启用论文自适应权重；false=固定 w_goal/w_info
+  adaptive_task_area_m2: 678.5925 # float, m^2, |Omega|；当前 trapmaze 任务矩形 25.95*26.15
+  adaptive_path_scale_m: 120.0 # float, m, L0；累计路程达到该值时 ell=1-exp(-1)=0.632
+  adaptive_beta: 0.55          # float, [0,1], 覆盖率 rho 在 eta 中的权重
+  w_goal_min: 2.0              # float, w_T^min，早期目标吸引下界
+  w_goal_max: 5.0              # float, w_T^max，后期目标吸引上界
+  w_info_min: 0.8              # float, w_I^min，后期仍保留的信息价值下界
+  w_info_max: 2.5              # float, w_I^max，早期信息价值上界
+  w_depth: 1.0                 # float, 前方未知区域纵深价值权
+  w_risk: 4.0                  # float, 预测死胡同风险权(浅未知+低信息+横墙阻断)
+  w_conf: 1.0                  # float, conflict 权
+  w_geo: 1.0                   # float, greedy 专用骨架距离惩罚权
+  geo_scale_m: 15.0            # float, m, greedy 专用 min(1,d_skel/geo_scale_m) 归一化尺度
+  # GOC+：q_p=safe_p+l_probe*u_p；先按 q_p 到目标距离选口。仅当远端最优口
+  # 与拓扑合理口的目标距离差 <= tie_margin 时，才用拓扑绕行界消除近似平局。
+  goc_plus_probe_distance_m: 1.0       # float, m, outward 前探距离
+  goc_plus_max_topology_detour_m: 15.0 # float, m, 相对最近拓扑口允许的额外路程
+  goc_plus_goal_tie_margin_m: 0.5      # float, m, 只有目标距离近似等价时才限制绕行
+  # Joint assignment only: legacy preserves the previous greedy score;
+  # route_information uses a goal-conditioned strategic cost field.
+  joint_reward_model: legacy
+  route_unknown_penalty: 0.30
+  route_cell_size_m: 0.20
+  route_cache_sec: 1.0
+  route_probe_distance_m: 0.50
+  route_reference_min_m: 1.0
+  route_temperature: 0.50
+  route_info_depth_floor: 0.30
+  route_goal_coupling_floor: 0.30
+  route_w_target: 0.65
+  route_w_explore: 0.25
+  route_w_blockage: 0.10
+  maxdepth: 60                 # int, edge, bellman_only 分支DP最大递归边数
+  hysteresis: 0.15             # float, 连续更优才切换阈
+  switch_ticks: 3              # int, tick, 去抖帧数
+  # no_fallback 永久强制(补订 C6):空候选=报失败,不退回 MOS —— 无开关
+
+expand:                        # -> ExpandController(EXPAND 内部三子阶段 SELECT/APPROACH/PROBE,§10)
+  joint_assignment_enable: false # opt-in: robot--port maximum-weight matching
+  joint_epoch_sec: 2.0            # s, immutable score-row epoch duration
+  joint_max_age_sec: 5.0          # s, reject stale common snapshots
+  approach_reached_tol_m: 0.30 # float, m, 到端口 safe_position 容差 -> 转 PROBE
+  approach_reselect: true      # bool, APPROACH 每拍重评候选；仅连续显著更优(switch_ticks+hysteresis)才换口
+  probe_distance_m: 1.0        # float, m, PROBE 沿 outward 推过端口的距离 q_probe=safe+d·û
+  probe_reached_tol_m: 0.25    # float, m, 到 q_probe 容差 -> 正常关闭回 SELECT
+  commitment_timeout_sec: 60.0 # float, s, 承诺久攻不下超时 -> 回 SELECT 重选(保运动)
+  # EXPAND 资格：端口必须向未知区域提供信息，或自身已靠近目标；近目标端口形成优先子集。
+  min_unknown_ratio: 0.20      # float, [0,1], 本车局部未知信息评分阈值
+  unknown_forward_min_m: 0.05  # float, m, 从端口前方此距离开始统计，避开边界格自身
+  unknown_depth_m: 1.20        # float, m, 向 outward 检查未知信息的深度
+  unknown_half_width_m: 0.60   # float, m, 前向信息窗口半宽
+  dead_end_center_half_width_m: 0.30 # float, m, 检查前方横墙的中心走廊半宽
+  dead_end_slice_m: 0.20       # float, m, 前向阻断检测的纵向分片长度
+  dead_end_w_shallow: 0.50     # float, [0,1], 未知纵深不足在风险中的比例
+  dead_end_w_low_info: 0.30    # float, [0,1], 未知面积不足在风险中的比例
+  dead_end_w_blocked: 0.20     # float, [0,1], 中心走廊被已知墙截断在风险中的比例
+  min_goal_progress_m: 0.50    # float, m, 从当前位置去到probe后至少缩短的目标距离
+  goal_port_radius_m: 4.00     # float, m, 端口距任务目标不超过此值时抢占普通探索候选
+  goal_port_priority_enable: true # bool, 正常算法开启；Nearest-Open完整消融时由launch覆盖为false
+  team_cover_forward_m: 0.25   # float, m, 队友骨架越过端口的软冲突判定前向距离
+  team_cover_lateral_m: 1.00   # float, m, 队友软冲突覆盖带横向半宽（不删 OPEN）
+  team_cover_distance_m: 2.00  # float, m, 队友软冲突只在端口局部判定，避免隔墙误罚
+  remote_evidence_max_age_sec: 30.0 # s, 本车窗口越界时允许采用的队友一手I/D/B最大年龄
+  # 无 allow_switch_during_approach/probe(§19:固定 false 不可调:APPROACH/PROBE 不重选)
+
+map_view:
+  tf_timeout_sec: 0.10         # float, s, 查询 world<-<robot>/map；暂缺时保持当前action且本拍不决策
+
+route_follow:                  # -> RouteBuilder + RouteConstrainedSubgoalExecutor(三态共用)
+  resample_step_m: 0.25        # float, m, 路线重采样步长
+  skeleton_wall_min_run_m: 0.075 # float, m, 骨架边连续穿墙达到此厚度才裁边；过滤1~2格SLAM残影
+  lookahead_m: 4.0             # float, m, 子目标弧长上限 L_lookahead
+  lookahead_min_m: 1.0         # float, m, 缩到此下限仍失败=路线失效(补订#8)
+  normal_corridor_radius_m: 1.50 # float, m, NORMAL/EXPAND软方向走廊；偏移点须与本车直线无障碍且满足净空
+  min_clearance_m: 0.0        # float, m, 子目标及机器人到子目标LOS最小墙净空；通用/网格默认0，Gazebo稳定配置由启动器设为0.20
+  clearance_escape_min_m: 0.25 # float, m, 低净空起点的最短逃逸目标；min_clearance_m=0时不生效
+  clearance_escape_max_m: 0.60 # float, m, 单调增净空局部逃逸上限，不允许藉此跨越路线/未知区
+  route_wall_min_run_m: 0.075  # float, m, 执行器逐段穿墙阈；容忍1~2格地图残影
+  subgoal_require_los: true    # bool, true再要求整段满足净空；无论取值，直线已知无障碍均为硬约束
+  stall_sec: 5.0               # float, s, 停滞看门狗；快速释放卡住的滚动目标
+  stall_move_m: 0.5            # float, m, 看门狗窗口内达到该位移才视为有执行进展
+  no_reachable_sec: 5.0        # float, s, 持续无已知/可达/安全子目标后上报一次路线失效
+  geometry_update_min_m: 0.10  # float, m, 同一承诺下骨架小于此抖动不刷新；刷新也保留执行/失败状态
+  move_base_global_frame: ""   # string, 空值自动使用 <robot>/map；仅特殊平台需要覆盖
+  goal_tf_timeout_sec: 0.10    # float, s, world目标发送前等待最新map TF；失败则保留当前action
+  goal_update_min_m: 0.30      # float, m, 新子目标变化不足此距离时不抢占当前 move_base goal
+  goal_republish_sec: 2.0      # float, s, action失败后同目标最短重试间隔；ACTIVE时绝不周期抢占
+  cancel_ack_timeout_sec: 2.0  # float, s, stall cancel后等 PREEMPTED/RECALLED/终态，超时才允许重试
+  cancel_quiet_sec: 0.25       # float, s, cancel终态到达后的短静默窗，避免同一 ROS 调度周期内立即重发
+  recovery_grace_sec: 8.0      # float, s, 收到 move_base/recovery_status 后本地 stall 检测宽限
+  use_actionlib: true          # bool, 优先 actionlib 拿反馈,否则订 move_base/status(补订#8)
+  # 无 expand_normal_follow / expand_leaf_follow_like_normal 这类实验开关(补订 C8)
+
+manual_override:
+  enable: true                 # bool, RViz /<robot>/move_base_simple/goal 具有最高执行优先级
+  reached_tol_m: 0.30          # float, m, 同一坐标系下进入该半径后交还算法
+  timeout_sec: 0.0             # float, s, 0=不因时间自动失去人工优先级
+  status_stamp_slop_sec: 0.25  # float, s, 绑定move_base生成的本次simple-goal状态时间容差
+
+cooperation:                   # -> CooperationManager(只共享一手描述,不共享 Bellman 值)
+  active_radius_m: 1.5         # float, m, 判队友是否在某口活动(评分避让,不删候选)
+  intent_timeout_sec: 3.0      # float, s, 意图新鲜期
+  require_all_missions: true   # bool, 四任务齐到才起步
+  # 机会式队友目标确认：只在 BOUNDARY/EXPAND 短暂覆盖执行子目标，不改主状态/端口承诺。
+  assist_enable: true
+  assist_confirm_radius_m: 4.8 # float, m, 观察点到队友目标的最大确认距离(给6m激光留足射线余量)
+  assist_trigger_radius_m: 7.0 # float, m, 仅在本车已经经过队友目标附近时考虑协助
+  assist_max_detour_m: 3.0     # float, m, 最坏“去观察点再返回”额外路程上限=2*d
+  assist_max_duration_sec: 8.0 # float, s, 单次协助最长时间，超时立刻恢复自身路线
+  assist_cooldown_sec: 30.0    # float, s, 同一目标协助失败后的冷却时间
+  assist_min_progress_m: 0.30  # float, m, 观察点必须让本车至少向队友目标接近这么多
+  assist_reached_tol_m: 0.35   # float, m, 与模拟器/move_base到点容差一致
+  assist_confirm_wait_sec: 1.0 # float, s, 到观察点后等待地图更新再判确认失败
+  assist_min_clearance_m: 0.35 # float, m, 临时观察点的最小本车地图净空
+
+reachability:                  # -> GoalReachabilityCertifier(route-admit:clearance-disk 挂接 + 逐跳盘重叠可走)
+  attach_radius_m: 1.5         # float, m, 机器人挂接骨架半径
+  goal_attach_min_radius_m: 0.8 # float, m, 目标自由盘半径下限(clearance 小时兜底;旧版 goal_attach_min_radius)
+  goal_attach_margin_m: 0.25   # float, m, 目标自由盘余量(旧版 goal_attach_clearance_margin)
+  disk_overlap_margin_m: 0.20  # float, m, 逐跳自由盘重叠余量(旧版 goal_connect_disk_overlap_margin)
+  reached_tol_m: 0.35          # float, m, 全局到达容差(行为③,收敛旧 7 套 reach 容差)
+  use_world_source_odom_for_arrival: false # bool, 仅Gazebo odometrySource=world评测终止可启用；不参与规划
+  # NORMAL 不回退 EXPAND：进入时锁定已验证骨架路线，融合图短暂断连仍沿承诺路线继续。
+
+visualization:                 # -> Visualizer
+  publish_rate_hz: 5.0         # float, Hz
+  show_port_states: true       # bool, OPEN/CLOSED/DEAD 三色
+  show_port_labels: false      # bool, 默认不画逐端口文字；四车历史端口多时会产生数千文本 Marker
+  marker_lifetime_sec: 3.0     # float, s, 必须大于重负载下实际帧间隔，避免 Marker 先过期再出现

@@ -1,0 +1,91 @@
+<launch>
+  <!-- The supervisor does not select frontiers.  In target-greedy mode,
+       Explore Lite ranks reachable known-free frontier-adjacent targets by
+       distance to the mission. Independent/shared variants differ only in
+       their map input. -->
+  <arg name="explore_map_topic" default="map" />
+  <arg name="planner_frequency" default="0.33" />
+  <arg name="progress_timeout" default="30.0" />
+  <arg name="potential_scale" default="3.0" />
+  <arg name="gain_scale" default="1.0" />
+  <arg name="min_frontier_size" default="0.5" />
+  <arg name="goal_aware_explore" default="false" />
+  <arg name="goal_bias_scale" default="0.25" />
+  <arg name="goal_greedy" default="false" />
+  <arg name="persistent_exploration" default="false" />
+  <arg name="blacklist_ttl_sec" default="60.0" />
+  <arg name="log_dir" default="/tmp" />
+
+  <group ns="tb06">
+    <node pkg="coop_goal_nav" type="official_then_go_supervisor.py"
+          name="then_go_supervisor" output="screen" required="true">
+      <param name="robot" value="tb06" />
+      <param name="explore_map_topic" value="$(arg explore_map_topic)" />
+      <param name="planner_frequency" value="$(arg planner_frequency)" />
+      <param name="progress_timeout" value="$(arg progress_timeout)" />
+      <param name="potential_scale" value="$(arg potential_scale)" />
+      <param name="gain_scale" value="$(arg gain_scale)" />
+      <param name="min_frontier_size" value="$(arg min_frontier_size)" />
+      <param name="goal_aware_explore" value="$(arg goal_aware_explore)" />
+      <param name="goal_bias_scale" value="$(arg goal_bias_scale)" />
+      <param name="goal_greedy" value="$(arg goal_greedy)" />
+      <param name="persistent_exploration" value="$(arg persistent_exploration)" />
+      <param name="blacklist_ttl_sec" value="$(arg blacklist_ttl_sec)" />
+      <param name="log_dir" value="$(arg log_dir)" />
+    </node>
+  </group>
+  <group ns="tb08">
+    <node pkg="coop_goal_nav" type="official_then_go_supervisor.py"
+          name="then_go_supervisor" output="screen" required="true">
+      <param name="robot" value="tb08" />
+      <param name="explore_map_topic" value="$(arg explore_map_topic)" />
+      <param name="planner_frequency" value="$(arg planner_frequency)" />
+      <param name="progress_timeout" value="$(arg progress_timeout)" />
+      <param name="potential_scale" value="$(arg potential_scale)" />
+      <param name="gain_scale" value="$(arg gain_scale)" />
+      <param name="min_frontier_size" value="$(arg min_frontier_size)" />
+      <param name="goal_aware_explore" value="$(arg goal_aware_explore)" />
+      <param name="goal_bias_scale" value="$(arg goal_bias_scale)" />
+      <param name="goal_greedy" value="$(arg goal_greedy)" />
+      <param name="persistent_exploration" value="$(arg persistent_exploration)" />
+      <param name="blacklist_ttl_sec" value="$(arg blacklist_ttl_sec)" />
+      <param name="log_dir" value="$(arg log_dir)" />
+    </node>
+  </group>
+  <group ns="tb10">
+    <node pkg="coop_goal_nav" type="official_then_go_supervisor.py"
+          name="then_go_supervisor" output="screen" required="true">
+      <param name="robot" value="tb10" />
+      <param name="explore_map_topic" value="$(arg explore_map_topic)" />
+      <param name="planner_frequency" value="$(arg planner_frequency)" />
+      <param name="progress_timeout" value="$(arg progress_timeout)" />
+      <param name="potential_scale" value="$(arg potential_scale)" />
+      <param name="gain_scale" value="$(arg gain_scale)" />
+      <param name="min_frontier_size" value="$(arg min_frontier_size)" />
+      <param name="goal_aware_explore" value="$(arg goal_aware_explore)" />
+      <param name="goal_bias_scale" value="$(arg goal_bias_scale)" />
+      <param name="goal_greedy" value="$(arg goal_greedy)" />
+      <param name="persistent_exploration" value="$(arg persistent_exploration)" />
+      <param name="blacklist_ttl_sec" value="$(arg blacklist_ttl_sec)" />
+      <param name="log_dir" value="$(arg log_dir)" />
+    </node>
+  </group>
+  <group ns="tb12">
+    <node pkg="coop_goal_nav" type="official_then_go_supervisor.py"
+          name="then_go_supervisor" output="screen" required="true">
+      <param name="robot" value="tb12" />
+      <param name="explore_map_topic" value="$(arg explore_map_topic)" />
+      <param name="planner_frequency" value="$(arg planner_frequency)" />
+      <param name="progress_timeout" value="$(arg progress_timeout)" />
+      <param name="potential_scale" value="$(arg potential_scale)" />
+      <param name="gain_scale" value="$(arg gain_scale)" />
+      <param name="min_frontier_size" value="$(arg min_frontier_size)" />
+      <param name="goal_aware_explore" value="$(arg goal_aware_explore)" />
+      <param name="goal_bias_scale" value="$(arg goal_bias_scale)" />
+      <param name="goal_greedy" value="$(arg goal_greedy)" />
+      <param name="persistent_exploration" value="$(arg persistent_exploration)" />
+      <param name="blacklist_ttl_sec" value="$(arg blacklist_ttl_sec)" />
+      <param name="log_dir" value="$(arg log_dir)" />
+    </node>
+  </group>
+</launch>

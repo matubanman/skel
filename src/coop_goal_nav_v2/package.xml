@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>coop_goal_nav_v2</name>
+  <version>0.1.0</version>
+  <description>
+    多机器人共享骨架导航系统 v2:边界优先探索 + 目标驱动协同导航。
+    分布式,只交换骨架与一手端口观测,不融合占用地图。
+    分层重构:纯算法库(src/coop_goal_nav_v2/*.py,不依赖 rospy,可脱 Gazebo 单测)+ 薄 ROS 壳(scripts/*_node.py)。
+  </description>
+  <maintainer email="user@example.com">userName</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>tf2_ros</depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>move_base_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-nose</test_depend>
+</package>

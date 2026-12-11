@@ -1,0 +1,161 @@
+<launch>
+  <!-- robot_slam_nav.launch
+       Multi-robot SLAM (gmapping) + move_base with TEB local planner.
+       Adapted from 3slam.launch — replaces TrajectoryPlanner (DWA) with
+       TebLocalPlannerROS.
+
+       TEB looks ahead 2m along the global plan (vs DWA's ~0.5m) and uses
+       optimisation-based trajectory generation, giving better obstacle
+       anticipation in maze-style narrow corridors. -->
+
+  <arg name="open_rviz" default="true" />
+  <arg name="robot_name" default="tianbot_mini" />
+  <arg name="scan_topic" default="scan" />
+  <arg name="odom_topic" default="odom" />
+  <arg name="cmd_vel_topic" default="cmd_vel" />
+  <arg name="map_topic" default="map" />
+  <!-- SLAM always publishes map_topic.  nav_map_topic is normally identical,
+       but the official merged-map baseline points only move_base's static
+       layer at /merged_map while keeping every robot's SLAM map private. -->
+  <arg name="nav_map_topic" default="$(arg map_topic)" />
+  <arg name="publish_odom_tf" default="true" />
+  <arg name="use_gmapping" default="true" />
+
+  <!-- Optional Direct-MB test controls.  Defaults preserve the original SLAM
+       and move_base behaviour exactly.  The dedicated direct-MB launcher is
+       the only caller that enables/configures these overrides. -->
+  <arg name="gmapping_xmin" default="-1.0" />
+  <arg name="gmapping_ymin" default="-1.0" />
+  <arg name="gmapping_xmax" default="1.0" />
+  <arg name="gmapping_ymax" default="1.0" />
+  <arg name="configure_navfn_allow_unknown" default="false" />
+  <arg name="navfn_allow_unknown" default="false" />
+  <arg name="move_base_planner_frequency" default="0.0" />
+  <!-- Compatibility switch retained for existing experiment commands.
+       Both parameter files currently use the restored original values. -->
+  <arg name="stable_execution_profile" default="false" />
+
+  <arg name="laser_frame_id" default="$(arg robot_name)/laser" />
+  <arg name="global_frame_id" default="$(arg robot_name)/map" />
+  <arg name="base_frame_id" default="$(arg robot_name)/base_link" />
+  <arg name="odom_frame_id" default="$(arg robot_name)/odom" />
+
+  <group ns="$(arg robot_name)">
+    <!-- Odom → base_link TF broadcaster (same as 3slam.launch) -->
+    <node if="$(arg publish_odom_tf)" pkg="coop_goal_nav" type="odom_tf_broadcaster.py"
+          name="odom_tf_broadcaster" output="screen">
+      <param name="odom_topic" value="$(arg odom_topic)" />
+      <param name="odom_frame" value="$(arg odom_frame_id)" />
+      <param name="base_frame" value="$(arg base_frame_id)" />
+      <param name="use_odom_stamp" value="false" />
+    </node>
+
+    <!-- gmapping SLAM (same as 3slam.launch, unchanged) -->
+    <node if="$(arg use_gmapping)" pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen"
+          clear_params="true">
+      <param name="map_frame" value="$(arg global_frame_id)" />
+      <param name="odom_frame" value="$(arg odom_frame_id)" />
+      <param name="base_frame" value="$(arg base_frame_id)" />
+      <param name="map_update_interval" value="0.80" />
+      <param name="maxRange" value="6.0" />
+      <param name="maxUrange" value="5.5" />
+      <param name="sigma" value="0.05" />
+      <param name="kernelSize" value="1" />
+      <param name="lstep" value="0.05" />
+      <param name="astep" value="0.05" />
+      <param name="iterations" value="5" />
+      <param name="lsigma" value="0.075" />
+      <param name="ogain" value="3.0" />
+      <param name="lskip" value="0" />
+      <param name="srr" value="0.01" />
+      <param name="srt" value="0.02" />
+      <param name="str" value="0.01" />
+      <param name="stt" value="0.02" />
+      <param name="linearUpdate" value="0.5" />
+      <param name="angularUpdate" value="0.157" />
+      <param name="temporalUpdate" value="-1.0" />
+      <param name="resampleThreshold" value="0.5" />
+      <param name="particles" value="80" />
+      <param name="xmin" value="$(arg gmapping_xmin)" />
+      <param name="ymin" value="$(arg gmapping_ymin)" />
+      <param name="xmax" value="$(arg gmapping_xmax)" />
+      <param name="ymax" value="$(arg gmapping_ymax)" />
+      <param name="delta" value="0.025" />
+      <param name="llsamplerange" value="0.01" />
+      <param name="llsamplestep" value="0.01" />
+      <param name="lasamplerange" value="0.005" />
+      <param name="lasamplestep" value="0.005" />
+      <remap from="scan" to="$(arg scan_topic)" />
+      <remap from="map" to="$(arg map_topic)" />
+    </node>
+
+    <!-- move_base with TEB local planner -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base"
+          output="screen" clear_params="true">
+      <param name="planner_frequency" value="$(arg move_base_planner_frequency)" />
+      <!-- Costmap common params (footprint, obstacle/raytrace ranges, static layer) -->
+      <rosparam file="$(find coop_goal_nav)/config/move_base/costmap_common_params.yaml"
+                command="load" ns="global_costmap" />
+      <rosparam file="$(find coop_goal_nav)/config/move_base/costmap_common_params.yaml"
+                command="load" ns="local_costmap" />
+
+      <!-- Global costmap: full-map static + obstacle + inflation -->
+      <rosparam file="$(find coop_goal_nav)/config/move_base/global_costmap_params.yaml"
+                command="load" />
+
+      <!-- Both branches currently use the restored original 2m x 2m values. -->
+      <rosparam unless="$(arg stable_execution_profile)"
+                file="$(find coop_goal_nav)/config/move_base/local_costmap_params.yaml"
+                command="load" />
+      <rosparam if="$(arg stable_execution_profile)"
+                file="$(find coop_goal_nav)/config/move_base/local_costmap_params_stable.yaml"
+                command="load" />
+
+      <!-- TEB local planner parameters -->
+      <rosparam unless="$(arg stable_execution_profile)"
+                file="$(find coop_goal_nav)/config/move_base/teb_local_planner_params.yaml"
+                command="load" />
+      <rosparam if="$(arg stable_execution_profile)"
+                file="$(find coop_goal_nav)/config/move_base/teb_local_planner_params_stable.yaml"
+                command="load" />
+
+      <!-- Direct-MB-only overrides.  With configure_navfn_allow_unknown=false
+           these parameters are not placed on the server, so normal launches
+           retain their previous planner defaults and costmap semantics. -->
+      <param if="$(arg configure_navfn_allow_unknown)"
+             name="base_global_planner" value="navfn/NavfnROS" />
+      <param if="$(arg configure_navfn_allow_unknown)"
+             name="NavfnROS/allow_unknown" value="$(arg navfn_allow_unknown)" />
+      <param if="$(arg configure_navfn_allow_unknown)"
+             name="global_costmap/static_layer/track_unknown_space" value="true" />
+      <param if="$(arg configure_navfn_allow_unknown)"
+             name="global_costmap/static_layer/unknown_cost_value" value="-1" />
+      <param if="$(arg configure_navfn_allow_unknown)"
+             name="global_costmap/static_layer/lethal_cost_threshold" value="100" />
+
+      <!-- Use TEB instead of the default TrajectoryPlannerROS (DWA) -->
+      <param name="base_local_planner"
+             value="teb_local_planner/TebLocalPlannerROS" />
+
+      <!-- Frame overrides for multi-robot namespacing -->
+      <param name="global_costmap/global_frame" value="$(arg global_frame_id)" />
+      <param name="global_costmap/robot_base_frame" value="$(arg base_frame_id)" />
+      <param name="local_costmap/global_frame" value="$(arg odom_frame_id)" />
+      <param name="local_costmap/robot_base_frame" value="$(arg base_frame_id)" />
+
+      <remap from="cmd_vel" to="$(arg cmd_vel_topic)" />
+      <remap from="odom" to="$(arg odom_topic)" />
+      <remap from="scan" to="$(arg scan_topic)" />
+      <remap from="map" to="$(arg nav_map_topic)" />
+    </node>
+
+    <!-- Per-robot RViz (optional, usually only one global RViz is opened) -->
+    <group if="$(arg open_rviz)">
+      <node name="rviz" pkg="rviz" type="rviz"
+            args="-d $(find coop_goal_nav)/rviz/robot.rviz -f $(arg global_frame_id)">
+        <remap from="/move_base_simple/goal" to="move_base_simple/goal"/>
+        <remap from="/initialpose" to="initialpose"/>
+      </node>
+    </group>
+  </group>
+</launch>
